@@ -211,6 +211,35 @@ footer .logo{color:#fff;margin-bottom:14px}
 footer{padding-bottom:120px}}
 @media (max-width:520px){.steps,.cgrid,.fg{grid-template-columns:minmax(0,1fr)}.steps li{min-height:auto}.steps .ic{margin:22px 0 14px}
 .ticket .tb{grid-template-columns:88px minmax(0,1fr)}.qr{width:88px;height:88px}.logo span{font-size:15px}}
+
+/* v3: search palette, marquee, reveal, progress */
+.prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#f08a2c,#ffc23d,#2563eb,#0d8a7c);z-index:40}
+.srch{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px 0 16px;border-radius:999px;border:0;background:var(--navT);color:var(--mut);font:500 15px Inter,sans-serif;cursor:pointer}
+.srch kbd{font:600 12px Inter,sans-serif;padding:3px 8px;border-radius:8px;background:var(--card);color:var(--ink)}
+.pal{border:0;padding:0;border-radius:28px;width:min(640px,94vw);background:var(--card);color:var(--ink);box-shadow:0 40px 80px -30px rgba(10,30,71,.6);margin-top:10vh}
+.pal::backdrop{background:rgba(10,30,71,.45);backdrop-filter:blur(4px)}
+.pal form{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.pal input::-webkit-search-cancel-button{display:none}.pal input{flex:1;border:0;background:none;color:var(--ink);font:600 20px Inter,sans-serif;outline:0;min-height:44px}
+.pal .x{border:0;background:var(--navT);color:var(--ink);border-radius:10px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer}
+.pal ul{list-style:none;margin:0;padding:10px;max-height:min(60vh,460px);overflow:auto}
+.pal li a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;text-decoration:none;font-weight:600}
+.pal li a .ic{width:38px;height:38px;padding:8px;border-radius:12px}
+.pal li a small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.pal li a[aria-selected=true],.pal li a:hover{background:var(--navT)}
+.pal .no{padding:24px;text-align:center;color:var(--mut)}
+.pal .hint{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 16px;font-size:13px;color:var(--mut)}
+.pal .hint button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.mq{overflow:hidden;margin-top:16px;border-radius:999px;background:var(--navy);color:#fff;padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq div{display:flex;gap:34px;width:max-content;font:800 clamp(20px,2.4vw,30px)/1 Montserrat,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.mq span{display:inline-flex;align-items:center;gap:34px}
+.mq span::after{content:"✦";color:var(--c,#f08a2c);font-size:.7em}
+.mq span:nth-child(4n+2){--c:#ffc23d}.mq span:nth-child(4n+3){--c:#5fe0cf}.mq span:nth-child(4n){--c:#8db4ff}
+.zone,.steps li,.course{transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+.zone:hover,.course:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(10,30,71,.45)}
+@media (prefers-reduced-motion:no-preference){
+.mq div{animation:mq 38s linear infinite}.mq:hover div{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.3,1)}.rv.in{opacity:1;transform:none}}
+@media (max-width:760px){.srch span,.srch kbd{display:none}.srch{width:48px;min-height:48px;padding:0;justify-content:center}.pal{margin-top:4vh}.mq{border-radius:20px}}
 </style>
 </head>
 <body>
@@ -240,9 +269,11 @@ footer{padding-bottom:120px}}
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
 </svg>
 
+<div class="prog" aria-hidden="true"></div>
 <header class="top" id="top">
 <div class="wrap">
 <div class="bar">
@@ -255,6 +286,7 @@ footer{padding-bottom:120px}}
 <a href="#faq" data-ru="Вопросы">Суроолор</a>
 <a href="#contacts" data-ru="Контакты">Байланыш</a>
 </nav>
+<button class="srch" type="button" id="so" aria-haspopup="dialog" aria-label="Издөө / Поиск"><svg class="ic"><use href="#i-search"/></svg><span data-ru="Поиск">Издөө</span><kbd>/</kbd></button>
 <div class="lang" role="group" aria-label="Тил / Язык"><button type="button" data-l="ky" aria-pressed="true">KY</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
 <a class="btn or" data-p="/login" href="https://aitmatov-hub.kg/ky/login" data-ru="Регистрация">Катталуу</a>
 <a class="round" data-p="/login" href="https://aitmatov-hub.kg/ky/login" aria-label="Кирүү / Войти" title="Кирүү"><svg class="ic"><use href="#i-in"/></svg></a>
@@ -315,6 +347,7 @@ footer{padding-bottom:120px}}
 </div>
 </section>
 <div class="vals" aria-label="Баалуулуктар"><span data-ru="Культура чтения">Окуу маданияты</span><span data-ru="Цифровые навыки и ИИ">Санарип көндүмдөр жана ИИ</span><span data-ru="Общественный центр">Коомдук борбор</span><span data-ru="Для Таласа">Талас үчүн</span></div>
+<div class="mq" aria-hidden="true"><div><span data-ru="Читай книги">Китеп оку</span><span data-ru="Работай в коворкинге">Коворкингде иште</span><span data-ru="Готовься к ОРТ">ЖРТга даярдан</span><span data-ru="Играй в шахматы">Шахмат ойно</span><span data-ru="Изучай ИИ">ИИни үйрөн</span><span data-ru="Выходи на сцену">Сахнага чык</span><span data-ru="Находи друзей">Досторду тап</span><span data-ru="Стань лидером">Лидер бол</span><span data-ru="Читай книги">Китеп оку</span><span data-ru="Работай в коворкинге">Коворкингде иште</span><span data-ru="Готовься к ОРТ">ЖРТга даярдан</span><span data-ru="Играй в шахматы">Шахмат ойно</span><span data-ru="Изучай ИИ">ИИни үйрөн</span><span data-ru="Выходи на сцену">Сахнага чык</span><span data-ru="Находи друзей">Досторду тап</span><span data-ru="Стань лидером">Лидер бол</span></div></div>
 
 <section class="sec" id="for" aria-labelledby="h-who">
 <div class="box who">
@@ -465,6 +498,11 @@ footer{padding-bottom:120px}}
 </div>
 </footer>
 
+<dialog class="pal" id="pal" aria-label="Издөө / Поиск">
+<form method="dialog" role="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" aria-controls="res" placeholder="Эмне издейсиз? Мис.: коворкинг, ЖРТ…" data-ph-ru="Что ищете? Напр.: коворкинг, ОРТ…"><button class="x" value="close" data-ru="Esc">Esc</button></form>
+<div class="hint" id="hint"></div>
+<ul id="res" role="listbox"></ul>
+</dialog>
 <a class="help" href="#faq"><svg class="ic"><use href="#i-chat"/></svg><span data-ru="Вопросы?">Суроо барбы?</span></a>
 <nav class="tabbar" aria-label="Мобилдик меню">
 <a href="#top"><svg class="ic"><use href="#i-home"/></svg><span data-ru="Главная">Башкы</span></a>
@@ -527,6 +565,34 @@ const links=[...document.querySelectorAll('.nav a,.tabbar a[href^="#"]')];
 const ids=['top','hub','how','events','courses','faq','contacts'];
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
 ids.forEach(i=>{const el=document.getElementById(i);if(el)spy.observe(el)});
+/* v3: search palette (Ctrl/Cmd+K or "/") */
+const IX=[['z-or','i-book','@'+lib,'Китепкана','Библиотека','китеп окуу, үйгө алуу','книги, абонемент','kitep kniga library'],
+['z-sky','i-laptop','@'+cow,'Коворкинг брондоо','Бронь коворкинга','саат, күн же ай','час, день или месяц','cowork desk'],
+['z-mint','i-screen','@'+con,'Конференц-зал брондоо','Бронь конференц-зала','презентация, тренинг','презентации, тренинги','hall zal'],
+['z-sun','i-cap','#courses','Курстар','Курсы','ЖРТ, шахмат, ИИ, чечендик','ОРТ, шахматы, ИИ, ораторское','ort zhrt kurs course chess shakhmat ai ii'],
+['z-or','i-star','#leaders','Лидерлер мектеби','Школа лидеров','жаштар үчүн','для молодёжи','leader lider'],
+['z-sky','i-cal','#events','Иш-чаралар','Мероприятия','календарь, QR-билет','календарь, QR-билет','event afisha'],
+['z-sky','i-cal','@/login?next=%2Faccount%2Fevents','Менин иш-чараларым','Мои мероприятия','жеке кабинет','личный кабинет','my events'],
+['z-mint','i-grid','@/spaces','Бардык мейкиндиктер жана баалар','Все пространства и цены','толук тизме','полный список','price baa tsena spaces'],
+['z-sun','i-qr','#how','Окурман билети кантип алынат','Как получить читательский билет','4 кадам','4 шага','qr bilet ticket how'],
+['z-or','i-chat','#faq','Көп берилүүчү суроолор','Частые вопросы','пароль, Telegram, баалар','пароль, Telegram, цены','faq telegram parol'],
+['z-mint','i-in','@/login','Кирүү / Катталуу','Вход / Регистрация','акысыз','бесплатно','login register']];
+const pal=document.getElementById('pal'),q=document.getElementById('q'),res=document.getElementById('res');let sel=0,hits=IX;
+const draw=()=>{const ru=L()==='ru',v=q.value.trim().toLowerCase();hits=IX.filter(r=>!v||(r[3]+' '+r[4]+' '+r[5]+' '+r[6]+' '+r[7]).toLowerCase().includes(v));sel=Math.min(sel,Math.max(hits.length-1,0));
+res.innerHTML=hits.length?hits.map(([z,i,h,k,r,sk,sr],n)=>`<li><a role="option" aria-selected="${n===sel}" href="${h[0]==='@'?S+L()+h.slice(1):h}"><svg class="ic ${z}"><use href="#${i}"/></svg><span>${ru?r:k}<small>${ru?sr:sk}</small></span></a></li>`).join(''):`<li class="no">${ru?'Ничего не нашли — попробуйте «курс» или «библиотека»':'Эч нерсе табылган жок — «курс» же «китепкана» деп көрүңүз'}</li>`};
+const HT={ky:['ЖРТ','Коворкинг','Шахмат','QR-билет'],ru:['ОРТ','Коворкинг','Шахматы','QR-билет']};
+const openPal=()=>{const l=L();q.placeholder=l==='ru'?q.dataset.phRu:'Эмне издейсиз? Мис.: коворкинг, ЖРТ…';document.getElementById('hint').innerHTML=(l==='ru'?'Популярное:':'Көп изделет:')+HT[l].map(t=>`<button type="button">${t}</button>`).join('');q.value='';sel=0;draw();pal.showModal();q.focus()};
+document.getElementById('hint').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){q.value=e.target.textContent.replace('Шахматы','Шахмат').replace('QR-билет','qr');sel=0;draw();q.focus()}});
+document.getElementById('so').addEventListener('click',openPal);
+q.addEventListener('input',()=>{sel=0;draw()});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();pal.close()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hits.length)%Math.max(hits.length,1);draw();res.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();res.querySelector('[aria-selected=true]')?.click()}});
+res.addEventListener('click',e=>{if(e.target.closest('a'))pal.close()});
+pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+addEventListener('keydown',e=>{if(pal.open)return;const t=e.target.tagName;if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&t!=='INPUT'&&t!=='TEXTAREA')){e.preventDefault();openPal()}});
+/* v3: scroll progress + reveal */
+const pr=document.querySelector('.prog');const onS=()=>{const h=document.documentElement;pr.style.setProperty('--p',h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))};addEventListener('scroll',onS,{passive:true});onS();
+const rvs=document.querySelectorAll('.zone,.steps li,.course,.lead-s,.bigt,details,.who,.evg>*');rvs.forEach(e=>e.classList.add('rv'));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rvs.forEach(e=>ro.observe(e));
 }
 </script>
 </body>
