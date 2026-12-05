@@ -166,14 +166,14 @@ const ROOMS = [
   { id: 'con', x: 424, y: 266, w: 340, fn: conference, f: 3 }, { id: 'ldr', x: 846, y: 266, w: 240, fn: leaders, f: 3 },
   { id: 'cow', x: 424, y: 436, w: 340, fn: cowork, f: 2 }, { id: 'cls', x: 846, y: 436, w: 240, fn: classroom, f: 2 },
   { id: 'lib', x: 424, y: 606, w: 340, fn: library, f: 1 }, { id: 'lob', x: 846, y: 606, w: 240, fn: lobby, f: 1 }];
-const LBL = { con: ['Конференц-зал', 'Конференц-зал'], ldr: ['Лидерлер', 'Лидеры'], cow: ['Коворкинг', 'Коворкинг'], cls: ['Курстар', 'Курсы'], lib: ['Китепкана', 'Библиотека'], lob: ['Кире бериш', 'Вход'] };
+const LBL = { con: ['Конференц-зал', 'Конференц-зал', 'Conference hall'], ldr: ['Лидерлер', 'Лидеры', 'Leaders'], cow: ['Коворкинг', 'Коворкинг', 'Coworking'], cls: ['Курстар', 'Курсы', 'Courses'], lib: ['Китепкана', 'Библиотека', 'Library'], lob: ['Кире бериш', 'Вход', 'Entrance'] };
 const ZC = { con: '#4A6B5D', ldr: '#8A5A7A', cow: '#4A6A8A', cls: '#B7791F', lib: '#C86D51', lob: '#2C3A4F' };
 
 function room(r, i) {
-  const [ky, ru] = LBL[r.id];
+  const [ky, ru, en] = LBL[r.id];
   return `<g class="room" data-room="${r.id}" transform="translate(${r.x} ${r.y})"><g class="rin">${r.fn(r.w)}`
     + `<rect class="off" style="--i:${i}" width="${r.w}" height="${H}" fill="#14161d"/></g>`
-    + `<g class="tag"><rect x="8" y="6" rx="10" height="20" width="96" fill="#fffdf8" stroke="${ZC[r.id]}" stroke-width="1.5"/><circle cx="19" cy="16" r="4" fill="${ZC[r.id]}"/><text x="28" y="20.5" data-ru="${ru}">${ky}</text></g></g>`;
+    + `<g class="tag"><rect x="8" y="6" rx="10" height="20" width="96" fill="#fffdf8" stroke="${ZC[r.id]}" stroke-width="1.5"/><circle cx="19" cy="16" r="4" fill="${ZC[r.id]}"/><text x="28" y="20.5" data-ru="${ru}" data-en="${en}">${ky}</text></g></g>`;
 }
 function side(top, bot) { return `<path class="sd" d="M${X1} ${top}L${X1 + DX} ${top + DY}V${bot + DY}L${X1} ${bot}Z"/>`; }
 function sideWin(top) {
