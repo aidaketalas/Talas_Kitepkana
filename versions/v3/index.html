@@ -71,7 +71,7 @@ p{margin:0}a{color:inherit}
 
 /* hero */
 .hero{padding-top:clamp(18px,3vw,34px)}
-.hh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:12px 40px;align-items:end;margin-bottom:18px}
+.hh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:12px 40px;align-items:center;margin-bottom:18px}
 .hh h1{font-size:clamp(30px,3.5vw,48px);font-weight:800;letter-spacing:-.03em}
 .hh h1 em{font-style:normal;color:var(--acc);position:relative;white-space:nowrap}
 .hh h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:4px;background:var(--hi);opacity:.55;z-index:-1}
@@ -189,12 +189,12 @@ legend b{width:30px;height:30px;border-radius:50%;display:grid;place-items:cente
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
 .dr{display:flex;flex-direction:column;gap:10px}
 .arch{position:relative;height:190px;border-radius:120px 120px 14px 14px;background:color-mix(in srgb,var(--zc) 16%,var(--bg));border:3px solid var(--zc);display:grid;place-items:center;overflow:hidden;perspective:600px}
-.arch .ic{width:64px;height:64px;color:var(--zc);stroke-width:1.4}
+.arch .ic{width:64px;height:64px;color:var(--zc);stroke-width:1.6;position:relative;z-index:1}
 .arch::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,#ffe7a8 70%,transparent),transparent 65%);opacity:0;transition:opacity .6s}
 .leaf{position:absolute;inset:0;background:var(--zc);border-radius:inherit;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.8,.3,1);display:grid;place-items:center;z-index:2}
-.leaf::before{content:"";position:absolute;right:16%;top:52%;width:10px;height:10px;border-radius:50%;background:#fffaf2}
+.leaf::before{content:"";position:absolute;right:16%;top:52%;width:10px;height:10px;border-radius:50%;background:light-dark(#fffaf2,#18181B)}
 .leaf::after{content:"";position:absolute;inset:16px 18px 14px;border-radius:90px 90px 8px 8px;border:2px solid rgba(255,250,242,.28)}
-.leaf b{font:800 54px Rubik,sans-serif;color:#fffaf2;opacity:.9}
+.leaf b{font:800 54px Rubik,sans-serif;color:light-dark(#fffaf2,#18181B);opacity:.9}
 .dr.open .leaf{transform:rotateY(-78deg)}
 .dr.open .arch::after{opacity:1}
 .num{font:700 13px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
@@ -345,9 +345,9 @@ footer .logo small{color:#E6B35A}
 .scrim{position:fixed;inset:0;z-index:55;background:rgba(10,10,12,.45);border:0;display:block;opacity:0;pointer-events:none;transition:opacity .3s}
 .panel.open~.scrim,.scrim.on{opacity:1;pointer-events:auto}
 .mapc{position:static}
-.doors{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:58px}
-.dr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;align-items:center}
-.arch{height:130px;grid-row:span 3;border-radius:60px 60px 12px 12px}.arch .ic{width:44px;height:44px}.leaf::after{content:"";position:absolute;inset:16px 18px 14px;border-radius:90px 90px 8px 8px;border:2px solid rgba(255,250,242,.28)}
+.doors{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:52px}
+.dr{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 16px;align-items:center}
+.arch{height:120px;grid-row:span 3;border-radius:50px 50px 12px 12px}.arch .ic{width:44px;height:44px}.leaf::after{content:"";position:absolute;inset:16px 18px 14px;border-radius:90px 90px 8px 8px;border:2px solid rgba(255,250,242,.28)}
 .leaf b{font-size:38px}
 .track{left:20px;right:auto;top:0;bottom:0;width:4px;height:auto;background:radial-gradient(circle,var(--mut) 1.5px,transparent 2px) 0 0/4px 14px repeat-y}
 .walk{padding-bottom:0}.joincta{margin-top:28px}
@@ -356,7 +356,7 @@ footer .logo small{color:#E6B35A}
 .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-.bar .reg{display:none}.logo span{display:none}.bar{gap:6px}
+.bar .reg{display:none}.bar .logo span{display:none}.tix::before,.tix::after{display:none}.bar{gap:6px}
 .hint{display:none}
 .stage>svg{aspect-ratio:820/690}
 #art .tag{display:none}
