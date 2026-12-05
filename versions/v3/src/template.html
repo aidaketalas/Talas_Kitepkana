@@ -685,5 +685,7 @@ const rvs=$$('.rv,.dr');if(!RM&&'IntersectionObserver' in window){rvs.forEach((e
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});rvs.forEach(e=>io.observe(e))}else rvs.forEach(e=>e.classList.add('in'));
 }
 </script>
+<div id="dc" role="note" style="position:relative;z-index:1;pointer-events:none;background:#22252A;color:#FAF7F2;font:600 12px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:7px 14px;letter-spacing:.01em">Дизайн-концепция · Айтматов Хабдын расмий сайты эмес</div>
+<script>{const d=document.getElementById('dc'),T={ky:'Дизайн-концепция · Айтматов Хабдын расмий сайты эмес',ru:'Дизайн-концепт · не официальный сайт Айтматов Хаба',en:'Design concept · not the official Aitmatov Hub website'};const u=()=>{d.textContent=T[document.documentElement.lang]||T.ky};document.body.prepend(d);u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}</script>
 </body>
 </html>
