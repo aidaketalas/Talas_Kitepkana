@@ -653,6 +653,7 @@ const setLang=l=>{if(!['ky','ru','en'].includes(l))l='ky';document.documentEleme
 AL.forEach(e=>e.setAttribute('aria-label',l==='en'?e.dataset.alEn:l==='ru'&&(e.dataset.alRu||e.dataset.ruLabel)||e.dataset.alKy));
 TI.forEach(e=>e.setAttribute('title',l==='en'?e.dataset.tiEn:e.dataset.tiKy));
 document.title=l==='en'?'Aitmatov Hub':DT;
+const qi=document.getElementById('q');qi.placeholder=pk(l,'Эмне издейсиз? Мис.: коворкинг, ЖРТ…',qi.dataset.phRu,qi.dataset.phEn);
 const sl=l==='en'?'ru':l;
 document.querySelectorAll('[data-p]').forEach(a=>a.href=S+sl+a.dataset.p);
 document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
