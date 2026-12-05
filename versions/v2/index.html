@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181B" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Чыңгыз Айтматов атындагы Инновациялык билим хабы, Талас шаары. Хабда бир күн: китепкана, коворкинг, курстар жана иш-чаралар.">
+<title>Хабда бир күн · Айтматов Хаб</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm storyteller, warm and young: "come and live one day with us"
+   IDEA   scrollytelling — scrolling the page is one day in Talas at the Hub, from 07:00 dawn to 21:00 night; every hour opens one part of the Hub
+   PICTURE one big fixed illustrated stage: the Talas valley, snowy Ala-Too, poplar rows and the Hub building with six glass rooms; the sky, sun, moon,
+          light and window glow change continuously as you scroll and the camera glides into the room the chapter talks about
+   COLOUR "Warm Paper & Ink" cards (paper #FAF7F2/#F4EFE6, ink #22252A, sage action #4A6B5D, terracotta highlight #C86D51), "Evening Dark" in dark mode;
+          the illustration keeps richer but earthy, desaturated colour so the day itself is the colour accent
+   TYPE   Unbounded (wide, youthful headings and clock digits) + Nunito (friendly body)
+   LAYOUT desktop: frosted reading column on the left, the living scene on the right, a sun-path time dial bottom-right that is also the navigation;
+          phone: the stage sits in the top 42% of the screen, chapters scroll under it, the dial becomes a bottom time bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF7F2,#18181B);--sf:light-dark(#F4EFE6,#222226);--raise:light-dark(#FFFDF9,#2a2a2f);--ink:light-dark(#22252A,#DFDCD6);--ink2:light-dark(#2C241E,#ECE8E1);
+--mut:light-dark(#5B5F66,#A8A49C);--line:light-dark(#E3DCCF,#2E2E33);
+--ac:light-dark(#4A6B5D,#4FD1C5);--acT:light-dark(#ffffff,#141416);--hi:light-dark(#C86D51,#D69E2E);--hiT:light-dark(#8E4630,#E6B65A);
+--lib:light-dark(#8E4630,#E8A08A);--libT:light-dark(color-mix(in srgb,#C86D51 14%,#FAF7F2),color-mix(in srgb,#C86D51 18%,#222226));
+--cow:light-dark(#3E5B78,#A9C2DC);--cowT:light-dark(color-mix(in srgb,#4A6A8A 14%,#FAF7F2),color-mix(in srgb,#4A6A8A 22%,#222226));
+--hal:light-dark(#3D5C4F,#8FD3BE);--halT:light-dark(color-mix(in srgb,#4A6B5D 14%,#FAF7F2),color-mix(in srgb,#4A6B5D 24%,#222226));
+--cou:light-dark(#7A4F0E,#E3B860);--couT:light-dark(color-mix(in srgb,#B7791F 15%,#FAF7F2),color-mix(in srgb,#B7791F 20%,#222226));
+--stH:42vh}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Nunito,system-ui,sans-serif;color:var(--ink2);letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(26px,2.5vw,38px)}h2{font-size:clamp(24px,2.4vw,34px)}h3{font-size:18px;line-height:1.25}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:8px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:var(--raise);padding:10px 16px;border-radius:12px}.skip:focus{top:12px}
+
+/* ---------- stage ---------- */
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#3a3f6e;
+--s1:#3a3f6e;--s2:#b77a8c;--s3:#f2b48a;--sun:#f6a35c;--m1:#77698f;--sn:#f3d6c6;--m2:#8f7287;--g1:#a88a72;--g2:#b9997a;--tr:#5e5068;--tr2:#3f3550;--bd:#2e3a5c;--fr:#eadccd;--room:#f6dcb4;--cl:#f3c2a6;--pa:#d9b99a;--star:.55;--lamp:.6;--eve:0;--refl:.08;--bird:.6;--moon:0}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:light-dark(transparent,rgba(16,16,20,.16))}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st1{stop-color:var(--s1)}.st2{stop-color:var(--s2)}.st3{stop-color:var(--s3)}.sg{stop-color:var(--sun)}
+.sunc{fill:var(--sun)}.m1{fill:var(--m1)}.sn{fill:var(--sn)}.m2{fill:var(--m2)}.g1{fill:var(--g1)}.g2{fill:var(--g2)}.tr{fill:var(--tr)}.tr2{fill:var(--tr2)}
+.bd{fill:var(--bd)}.fr{fill:var(--fr)}.frs{fill:none;stroke:var(--fr)}.room{fill:var(--room)}.cl{fill:var(--cl)}.pa{fill:var(--pa)}.rv{fill:var(--s3)}
+.refl{fill:#fff;opacity:var(--refl)}#stars{opacity:var(--star)}#moon{opacity:var(--moon)}#lan{opacity:var(--eve)}#beams{opacity:calc(var(--eve)*.55)}#birds{opacity:var(--bird)}
+.spill{fill:#ffd98a;opacity:calc(var(--lamp)*.3)}.glow{opacity:calc(var(--lamp)*.9)}
+.scr{fill:#2b3550;transition:fill .6s}.code{opacity:0;transition:opacity .6s .3s}
+.c2 .scr,.c3 .scr,.c4 .scr,.c5 .scr{fill:#bcd2e6}.c2 .code,.c3 .code,.c4 .code,.c5 .code{opacity:1}
+.tk3{opacity:0;transform:translateY(60px);transition:opacity .8s,transform 1s cubic-bezier(.2,.9,.3,1.2)}.c4 .tk3{opacity:1;transform:none}
+.pl{opacity:0;transition:opacity .6s}.c5 .pl{opacity:1}
+.dl,.dr{transition:transform 1.2s cubic-bezier(.6,0,.2,1) .4s}.c0 .dl{transform:translateX(-27px)}.c0 .dr{transform:translateX(27px)}
+.bk{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+.cls>g{animation:drift 60s linear infinite alternate}.cls>g:nth-child(2){animation-duration:80s;animation-direction:alternate-reverse}@keyframes drift{to{transform:translateX(160px)}}
+.tw{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
+#birds g{animation:bird 26s linear infinite}@keyframes bird{from{transform:translate(-200px,30px)}to{transform:translate(500px,-40px)}}
+.c1 .bk{animation:fly .8s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*28ms + 300ms)}@keyframes fly{from{transform:translate(-50px,-80px) rotate(-30deg);opacity:0}}
+.c1 .wv{animation:wv 1.2s ease-in-out infinite alternate}.c1 .wv+.wv{animation-delay:.3s}@keyframes wv{from{opacity:.1}}
+.stm{animation:stm 2.4s ease-in-out infinite}.stm+.stm{animation-delay:1.2s}@keyframes stm{from{transform:translateY(4px);opacity:0}50%{opacity:.8}to{transform:translateY(-8px);opacity:0}}
+.chart{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .5s ease}.c2 .chart,.c3 .chart,.c4 .chart,.c5 .chart{stroke-dashoffset:0}
+.c2 .hd{animation:hd 2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*.25s)}@keyframes hd{to{transform:translateY(-2px)}}
+.c3 .kn{animation:kn 1.8s .6s cubic-bezier(.5,0,.2,1) both}@keyframes kn{40%{transform:translate(0,-26px)}70%,to{transform:translate(13px,-26px)}}
+.aid{stroke-dasharray:1;stroke-dashoffset:1}.c3 .aid{animation:aid 1.4s .4s ease forwards}@keyframes aid{to{stroke-dashoffset:0}}
+.c4 #beams>path{animation:sweep 5s ease-in-out infinite alternate}.c4 #beams>path+path{animation-delay:-2.5s}@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.bulb{animation:tw 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s)}
+.c5 .pl{animation:pl 3.4s .3s cubic-bezier(.3,.6,.3,1) both}@keyframes pl{from{transform:translate(-460px,230px) rotate(10deg)}}
+.trail{stroke-dasharray:4 12}
+}
+@media (prefers-reduced-motion:reduce){.aid{stroke-dasharray:none}.c3 .kn{transform:translate(13px,-26px)}}
+
+/* ---------- header ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;padding:12px max(2vw,12px);display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.top>*{pointer-events:auto}
+.pillbar{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-radius:999px;padding:6px;box-shadow:0 10px 30px -18px rgba(20,20,30,.5)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:light-dark(#0f2a61,#ECE8E1);font:800 15px/1 Unbounded,sans-serif;padding:4px 16px 4px 10px;min-height:44px}
+.logo svg{width:40px;height:36px}
+.logo small{display:block;font:700 9px/1 Unbounded,sans-serif;letter-spacing:.5em;color:var(--hiT);margin-top:4px}
+.lang{display:flex;background:var(--bg);border-radius:999px;padding:3px}
+.lang button{min-width:44px;min-height:40px;border:0;border-radius:999px;background:none;color:var(--ink);font:800 13px Nunito,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--raise);color:var(--hiT);box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:999px;font:800 16px/1.1 Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn .ic{width:20px;height:20px}
+.btn.pri{background:var(--ac);color:var(--acT);box-shadow:0 10px 24px -14px var(--ac)}
+.btn.pri:hover{background:light-dark(#3e5c4f,#6fe0d5)}
+.btn.sec{border-color:var(--line);background:var(--raise);color:var(--ink)}
+.btn.sec:hover{border-color:var(--ink)}
+.btn.wide{width:100%}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);text-decoration:none}
+.round:hover{color:var(--hiT)}
+
+/* ---------- story column ---------- */
+main{position:relative;z-index:2;width:clamp(380px,38vw,580px);margin-left:max(24px,3vw);padding-bottom:40px}
+.ch{min-height:110vh;padding:22vh 0 12vh;display:flex;flex-direction:column;justify-content:center;gap:16px;scroll-margin-top:90px}
+#dawn{padding-top:110px;min-height:115vh;justify-content:center}
+#night{min-height:auto;padding-bottom:0}
+.card{background:color-mix(in srgb,var(--sf) 94%,transparent);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);border-radius:28px;padding:clamp(22px,2.4vw,34px);box-shadow:0 30px 60px -36px rgba(20,16,30,.55);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);display:flex;flex-direction:column;gap:16px}
+.when{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--mut);font-size:15px}
+.when b{font:700 14px/1 Unbounded,sans-serif;color:var(--ink2);background:var(--raise);border-radius:999px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line)}
+.when b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot,#C86D51)}
+.lead{color:var(--mut)}
+.kick{align-self:flex-start;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;background:var(--libT);color:var(--lib)}
+.hero h1 em{font-style:normal;color:var(--hiT);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hi) 22%,transparent) 62%)}
+.ctas{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+.ask{font-weight:800;color:var(--mut);font-size:15px;margin-bottom:-6px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;text-decoration:none;font-weight:800;line-height:1.2;min-height:64px;transition:transform .15s}
+.pk:hover{transform:translateY(-2px)}
+.pk small{display:block;font-weight:600;font-size:13px;opacity:.9}
+.pk .ic{width:26px;height:26px}
+.zl{background:var(--libT);color:var(--lib)}.zc{background:var(--cowT);color:var(--cow)}.zh{background:var(--halT);color:var(--hal)}.zo{background:var(--couT);color:var(--cou)}
+.hint{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mut);font-size:15px;text-decoration:none;align-self:flex-start;min-height:44px}
+.hint i{width:26px;height:40px;border:2px solid currentColor;border-radius:14px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:currentColor}
+.zone-h{display:flex;align-items:center;gap:14px}
+.zone-h .ic{width:46px;height:46px;padding:11px;border-radius:16px}
+.specs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.specs li{display:flex;gap:12px;align-items:center}
+.specs .ic{color:var(--zc)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+/* Aitmatov shelf */
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:112px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:0 -8px;padding:4px 8px 12px;scrollbar-width:thin}
+.shelf li{scroll-snap-align:start}
+.shelf a{display:block;text-decoration:none;border-radius:10px}
+.cv{aspect-ratio:2/3;border-radius:4px 10px 10px 4px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.16),0 12px 20px -14px rgba(20,16,30,.7);transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.shelf a:hover .cv{transform:translateY(-6px) rotate(-2deg)}
+.cv b{font:700 12.5px/1.15 Unbounded,sans-serif;letter-spacing:-.01em}
+.cv span{font-weight:800;font-size:13px;opacity:.85}
+.yr{font-size:13px;color:var(--mut);margin-top:6px;font-weight:700}
+/* spaces */
+.duo{display:grid;gap:16px}
+.allsp{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;border:2px dashed var(--line);text-decoration:none;font-weight:800;background:color-mix(in srgb,var(--sf) 85%,transparent);backdrop-filter:blur(10px)}
+.allsp:hover{border-color:var(--ink)}
+/* courses */
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.co{border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.co .ic{width:30px;height:30px}
+.co h3{font-size:15px;margin-top:auto;color:inherit}
+.co span{font-size:13px;font-weight:700}
+.lead-s{background:light-dark(#2C3A4E,#26262b);color:#F4EFE6}
+.lead-s h2{color:#fff}
+.words{font:800 clamp(26px,2.6vw,36px)/1 Unbounded,sans-serif;letter-spacing:-.03em;display:flex;flex-wrap:wrap;gap:4px 14px}
+.words span:nth-child(2){color:#E8A08A}.words span:nth-child(3){color:#E3B860}
+.lead-s ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lead-s li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);padding:10px 14px;border-radius:14px}
+.lead-s li .ic{color:#E3B860}
+.lead-s .btn.pri{background:#F4EFE6;color:#22252A}
+/* events */
+.cal h3{display:flex;justify-content:space-between;align-items:center}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:14px;font-weight:700}
+.g7 .wd{color:var(--mut);font-size:12px}
+.g7 .d{height:36px;display:grid;place-items:center;border-radius:10px;background:var(--bg);color:var(--mut)}
+.g7 .d.t{background:var(--ink2);color:var(--bg);box-shadow:0 0 0 3px var(--hi)}
+.empty{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--libT);color:var(--ink)}
+.empty .ic{color:var(--lib);width:26px;height:26px}.empty b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--raise);color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 16%,var(--raise))}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{background:var(--raise);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.steps li .n{display:flex;justify-content:space-between;align-items:center}
+.steps li .n b{font:700 13px Unbounded,sans-serif;color:var(--hiT)}
+.steps li .ic{width:30px;height:30px;color:var(--ac)}
+.steps h3{font-size:15px}.steps p{font-size:15px;color:var(--mut);line-height:1.45}
+details{background:var(--raise);border-radius:18px;border:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;font-weight:800;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:20px;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg);background:var(--hi);color:#fff}
+details p{padding:0 18px 16px;color:var(--mut)}
+.faq{display:grid;gap:8px}
+.final{background:light-dark(#FFFDF9,#2a2a2f);text-align:left}
+.ticket{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:18px;background:var(--bg);border:2px dashed var(--line)}
+.ticket svg{width:86px;height:86px;border-radius:8px;background:#FFFDF9;padding:4px}
+.ticket b{display:block;font-family:Unbounded,sans-serif;font-size:14px}
+.ticket span{font-size:14px;color:var(--mut)}
+.foot{background:color-mix(in srgb,#14161c 82%,transparent);color:#C9C6BF;border-color:#2E2E33}
+.foot .logo{color:#ECE8E1;padding-left:0}
+.foot h4{margin:0 0 6px;color:#fff;font:700 13px Unbounded,sans-serif}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.foot a{text-decoration:none;display:inline-block;padding:6px 0}.foot a:hover{color:#fff;text-decoration:underline}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.soon{display:inline-block;padding:3px 12px;border-radius:999px;border:1px solid #4a4a52;font-size:13px}
+.copy{border-top:1px solid #2E2E33;padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px}
+
+/* ---------- time dial ---------- */
+.dial{position:fixed;right:max(20px,2vw);bottom:20px;z-index:20;width:300px;height:206px;border-radius:28px;background:color-mix(in srgb,var(--sf) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 50px -24px rgba(20,16,30,.6);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.dial .arc{position:absolute;left:0;top:0;width:300px;height:170px;overflow:visible}
+.dial .arc path{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.dial .arc .done{stroke:var(--hi);stroke-dasharray:none;stroke-width:4}
+.dial ol{list-style:none;margin:0;padding:0}
+.dial a{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font:700 13px/1 Unbounded,sans-serif;color:var(--ink);background:var(--raise);border:2px solid var(--line);transition:border-color .2s,background .2s,transform .2s}
+.dial a:hover{transform:scale(1.08)}
+.dial a[aria-current=true]{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 18%,var(--raise));border-width:3px}
+.dial a .ic,.dial a i{display:none}
+.dial a i{font-style:normal}
+.mk{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe2a0,#E8A24A);box-shadow:0 0 0 5px color-mix(in srgb,#E8A24A 30%,transparent);pointer-events:none;z-index:2}
+.mk.moon{background:radial-gradient(circle at 35% 35%,#fff7e6,#cfc6b0);box-shadow:0 0 0 5px rgba(220,215,200,.25)}
+.clk{position:absolute;left:50%;top:84px;transform:translateX(-50%);text-align:center;width:170px;pointer-events:none}
+.clk b{display:block;font:800 34px/1 Unbounded,sans-serif;color:var(--ink2);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clk span{display:block;font-weight:800;font-size:13px;color:var(--mut);margin-top:6px;line-height:1.2}
+.now{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;font-weight:700;color:var(--mut)}
+.now::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:6px;vertical-align:1px}
+.trk,.dot{display:none}
+
+@media (prefers-reduced-motion:no-preference){
+.js .hero>*{animation:up .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*90ms + 300ms)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.js .card.rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1)}
+.js .card.rv.in{opacity:1;transform:none}
+.ch.on .shelf li{animation:drop .7s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i,0)*60ms + 200ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-8deg)}}
+.hint i::after{animation:wheel 1.6s ease-in-out infinite}@keyframes wheel{50%{transform:translateY(10px);opacity:.3}}
+.mk{transition:none}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:860px){
+:root{--stH:42vh}
+.stage{bottom:auto;height:var(--stH);height:42svh;z-index:5;border-radius:0 0 26px 26px;box-shadow:0 18px 30px -20px rgba(20,16,30,.7)}
+.top{padding:8px 10px}
+.top .btn{display:none}
+.logo{font-size:13px;padding:2px 12px 2px 6px}.logo svg{width:34px;height:30px}
+main{width:auto;margin:0;padding:calc(42vh + 14px) 12px 110px;padding-top:calc(42svh + 14px)}
+.ch{min-height:auto;padding:4vh 0 6vh;justify-content:flex-start}
+#dawn{padding-top:0;min-height:auto}
+.card{padding:20px;border-radius:24px;background:var(--sf);backdrop-filter:none;-webkit-backdrop-filter:none}
+.foot{background:#14161c}
+.dial{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:auto;height:auto;border-radius:22px;padding:12px 6px 6px;background:color-mix(in srgb,var(--sf) 95%,transparent)}
+.dial .arc,.now{display:none}
+.dial ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.dial a{position:static;margin:0;width:auto;height:auto;min-height:52px;border-radius:16px;border:0;background:none;display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mut)}
+.dial a .ic{display:block;width:20px;height:20px}.dial a i{display:inline}
+.dial a b{font-weight:700}
+.dial a[aria-current=true]{background:color-mix(in srgb,var(--hi) 16%,transparent);color:var(--ink2);border:0}
+.dial a:hover{transform:none}
+.trk{display:block;position:absolute;left:22px;right:22px;top:5px;height:3px;border-radius:2px;background:var(--line)}
+.trk::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--t,0)/5*100%);background:var(--hi);border-radius:2px}
+.dot{display:block;position:absolute;top:6px;left:calc(22px + var(--t,0)/5*(100% - 44px));width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe2a0,#E8A24A);box-shadow:0 0 0 3px var(--sf)}
+.dot.moon{background:radial-gradient(circle at 35% 35%,#fff7e6,#cfc6b0)}
+.mk{display:none}
+.clk{display:none!important;text-align:left;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:7px 14px 7px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
+.clk b{font-size:15px;background:var(--raise);border-radius:999px;padding:5px 8px}
+.clk span{margin:0;font-size:13px;color:var(--ink)}
+}
+@media (max-width:420px){.ctas{grid-template-columns:minmax(0,1fr)}.picks .pk{padding:10px;gap:8px;font-size:15px}.steps,.cg,.fg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.picks{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-ru="К содержанию">Мазмунга өтүү</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="367 232 581 519">
+<path d="M 705 508 L 699 512 L 696 519 L 697 529 L 701 535 L 701 538 L 694 544 L 685 547 L 679 551 L 672 583 L 672 592 L 677 607 L 683 615 L 683 622 L 687 632 L 692 658 L 693 677 L 695 687 L 701 707 L 704 711 L 704 717 L 702 720 L 702 727 L 706 730 L 711 730 L 716 725 L 714 710 L 717 706 L 724 682 L 724 666 L 725 665 L 726 651 L 731 625 L 731 610 L 728 599 L 727 587 L 730 586 L 732 591 L 732 596 L 736 613 L 736 627 L 737 628 L 736 632 L 739 632 L 743 627 L 743 613 L 744 612 L 745 594 L 740 568 L 734 549 L 724 546 L 714 538 L 714 536 L 719 528 L 719 516 L 715 510 L 710 508 Z " fill="currentColor" fill-rule="evenodd"/><path d="M 418 357 L 418 623 L 419 624 L 418 655 L 419 658 L 428 662 L 459 672 L 462 674 L 476 678 L 479 680 L 493 684 L 496 686 L 547 703 L 561 709 L 595 720 L 609 726 L 612 726 L 615 728 L 660 743 L 660 452 L 641 452 L 641 710 L 638 711 L 612 702 L 609 700 L 595 696 L 592 694 L 578 690 L 575 688 L 564 685 L 561 683 L 550 680 L 547 678 L 533 674 L 530 672 L 482 656 L 479 654 L 445 643 L 439 639 L 439 364 Z " fill="currentColor" fill-rule="evenodd"/><path d="M 375 312 L 375 659 L 409 643 L 409 634 L 407 635 L 404 634 L 404 343 L 405 342 L 410 342 L 451 355 L 454 355 L 537 383 L 606 411 L 651 434 L 660 433 L 666 429 L 708 409 L 788 378 L 871 351 L 874 351 L 902 342 L 907 342 L 908 343 L 908 637 L 905 638 L 900 636 L 900 645 L 938 664 L 940 664 L 940 658 L 939 657 L 939 312 L 828 342 L 757 365 L 735 374 L 705 389 L 680 404 L 656 421 L 653 421 L 633 406 L 604 388 L 587 379 L 585 379 L 572 372 L 560 368 L 555 365 L 492 344 Z " fill="currentColor" fill-rule="evenodd"/><path d="M 417 283 L 417 315 L 418 316 L 438 322 L 438 313 L 442 312 L 460 319 L 489 328 L 489 310 L 444 292 Z " fill="currentColor" fill-rule="evenodd"/><path d="M 897 282 L 826 310 L 826 328 L 871 312 L 876 313 L 876 321 L 897 315 Z " fill="currentColor" fill-rule="evenodd"/><path d="M 466 242 L 466 285 L 482 290 L 487 293 L 515 304 L 543 318 L 568 333 L 587 346 L 610 364 L 646 398 L 638 379 L 619 349 L 599 325 L 577 304 L 554 286 L 524 267 L 496 253 L 474 244 Z " fill="currentColor" fill-rule="evenodd"/><path d="M 846 240 L 813 253 L 786 267 L 755 287 L 732 305 L 710 326 L 692 347 L 676 371 L 664 397 L 702 362 L 724 345 L 751 327 L 794 304 L 822 292 L 846 284 Z " fill="currentColor" fill-rule="evenodd"/><path d="M 713 431 L 708 434 L 698 437 L 678 446 L 673 447 L 671 449 L 720 465 L 723 465 L 748 474 L 751 474 L 757 477 L 757 648 L 884 713 L 884 363 Z " fill="#f08a2c" fill-rule="evenodd"/>
+</symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5zM12 6v13.5"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M12 15v3M8 21l4-3 4 3M7 11l3-3 2 2 4-4"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.3-6 6.5-6s6 2 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2 .6 3.3 2.6 3.5 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0118 0v5a2 2 0 01-2 2h-2v-6h4M3 13h4v6H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7M17 20h1"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5v5M16 2.5v5M8.5 15l2.5 2.5 4.5-4.5"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4h11v17M16 7h3v14M2.5 21h19"/><circle cx="13" cy="13" r=".8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M4 12h11M11 8l4 4-4 4"/></symbol>
+<symbol id="i-chess" viewBox="0 0 24 24"><path d="M8 20h9M9 20c0-4 1-6 3-8-2 0-4 .5-5-1 0-3 3-7 7-7 3 0 5 3 5 8 0 3-1 5-2 8"/><circle cx="13.5" cy="7.5" r=".6"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 15l1.8-6h.4L13 15M9.7 13h2.6M15.5 9v6M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-rise" viewBox="0 0 24 24"><path d="M3 18h18M6.5 18a5.5 5.5 0 0111 0M12 4v4M5 9.5l2 2M19 9.5l-2 2M8 21.5h8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v2.5a2.5 2.5 0 000 5V17a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2.5 2.5 0 000-5z"/><path d="M14 5v14" stroke-dasharray="2 2.5"/></symbol>
+</svg>
+
+<!-- ============ the living stage ============ -->
+<div class="stage c0" id="stage" aria-hidden="true">
+<svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st1"/><stop offset=".62" class="st2"/><stop offset="1" class="st3"/></linearGradient>
+<radialGradient id="sunglow"><stop offset="0" class="sg" stop-opacity=".55"/><stop offset="1" class="sg" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff1c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></linearGradient>
+<pattern id="horn" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M12 15V9M12 9c0-3-4.4-3.6-5.4-.9-.6 2 2 2.8 2.8 1.2M12 9c0-3 4.4-3.6 5.4-.9.6 2-2 2.8-2.8 1.2" fill="none" stroke="#E8A08A" stroke-width="1.6" stroke-linecap="round"/></pattern>
+<mask id="cres"><rect x="-60" y="-60" width="120" height="120" fill="#fff"/><circle cx="14" cy="-10" r="30" fill="#000"/></mask>
+<clipPath id="cG1"><rect x="995" y="652" width="150" height="108"/></clipPath>
+<clipPath id="cDoor"><rect x="890" y="682" width="60" height="90"/></clipPath>
+</defs>
+<rect x="-400" y="-300" width="2400" height="1600" fill="url(#sky)"/>
+<g id="stars"></g>
+<g id="sun"><circle r="120" fill="url(#sunglow)"/><circle r="44" class="sunc"/></g>
+<g id="moon"><circle r="70" fill="#fff4dc" opacity=".12"/><circle r="34" fill="#F3EAD6" mask="url(#cres)"/></g>
+<g class="cls"><g><path class="cl" d="M820 210a26 26 0 0136-24 34 34 0 0164 6 22 22 0 0126 18z"/><path class="cl" d="M1280 150a20 20 0 0128-18 26 26 0 0150 4 17 17 0 0120 14z" opacity=".85"/></g><g><path class="cl" d="M1040 300a22 22 0 0130-20 30 30 0 0156 4 19 19 0 0122 16z" opacity=".7"/><path class="cl" d="M560 260a22 22 0 0130-20 30 30 0 0156 4 19 19 0 0122 16z" opacity=".8"/></g></g>
+<g id="birds" fill="none" stroke="#3a3346" stroke-width="2.4" stroke-linecap="round"><g><path d="M1000 240q7-7 14 0q7-7 14 0"/><path d="M1040 222q5-5 10 0q5-5 10 0"/><path d="M1068 250q6-6 12 0q6-6 12 0"/></g></g>
+<g id="Lf"><path id="mt1" class="m1"/><path id="sn1" class="sn"/><path id="mt2" class="m2" opacity=".55"/></g>
+<g id="Lm"><path class="m2" d="M-700 730C-400 662-150 672 100 706C350 652 600 642 850 690C1100 652 1350 632 1600 682C1850 642 2100 652 2300 702V1100H-700Z"/><g id="farpop"></g></g>
+<g id="Ln">
+<path class="g1" d="M-700 742C0 712 1000 716 2300 744V1500H-700Z"/>
+<path class="g2" d="M-700 812L700 772L650 842L-700 920Z"/><path class="g2" d="M1520 782L2300 792V900L1600 836Z"/><path class="g2" d="M-700 1000L560 900L760 912L-700 1160Z" opacity=".7"/>
+<path class="rv" opacity=".75" d="M-700 754C-300 750 100 762 420 782C560 792 600 814 520 842C440 872 300 902 260 1100L360 1100C390 922 540 882 622 848C722 808 662 782 470 770C200 754-300 746-700 748Z"/>
+<path class="pa" d="M886 772L954 772L1130 1200L620 1200Z"/>
+<g id="backpop"></g>
+<g id="beams"><path d="M1054 488L1066 488L1150 -40L990 -40Z" fill="url(#beam)" style="transform-origin:1060px 488px"/><path d="M1394 488L1406 488L1490 -40L1330 -40Z" fill="url(#beam)" style="transform-origin:1400px 488px"/></g>
+<g id="midpop"></g>
+<!-- the Hub -->
+<ellipse cx="1170" cy="778" rx="400" ry="16" fill="#1a1420" opacity=".14"/>
+<path class="spill" d="M890 772H950L1040 900H800Z"/><path class="spill" d="M995 772H1465L1560 860H930Z" opacity=".6"/>
+<rect x="860" y="400" width="120" height="372" class="bd"/><rect x="860" y="400" width="8" height="372" fill="#fff" opacity=".07"/>
+<use href="#mark" x="872" y="420" width="96" height="86" style="color:#F4EFE6"/>
+<rect x="872" y="522" width="96" height="36" fill="url(#horn)"/>
+<rect x="885" y="572" width="14" height="76" rx="2" class="room"/><rect x="913" y="572" width="14" height="76" rx="2" class="room"/><rect x="941" y="572" width="14" height="76" rx="2" class="room"/>
+<rect x="866" y="660" width="128" height="10" rx="3" fill="#C86D51"/>
+<rect x="884" y="676" width="72" height="96" class="fr"/><rect x="890" y="682" width="60" height="90" fill="#ffdca0"/>
+<g clip-path="url(#cDoor)"><g class="dl"><rect x="890" y="682" width="30" height="90" fill="#b9cfd6" opacity=".85"/><path d="M915 712v24" stroke="#22252A" stroke-width="2"/></g><g class="dr"><rect x="920" y="682" width="30" height="90" fill="#a9c3cc" opacity=".85"/><path d="M925 712v24" stroke="#22252A" stroke-width="2"/></g></g>
+<rect x="980" y="488" width="500" height="284" class="bd"/><rect x="976" y="478" width="508" height="12" rx="3" fill="#C86D51"/>
+<rect x="980" y="630" width="500" height="18" fill="#000" opacity=".12"/><rect x="850" y="766" width="640" height="8" rx="3" class="fr" opacity=".7"/>
+<!-- G1 library -->
+<rect class="room" x="995" y="652" width="150" height="108"/>
+<g clip-path="url(#cG1)"><rect x="1001" y="658" width="4" height="102" fill="#8a5a3b"/><rect x="1135" y="658" width="4" height="102" fill="#8a5a3b"/>
+<g id="books"></g><rect x="1001" y="684" width="138" height="4" fill="#8a5a3b"/><rect x="1001" y="716" width="138" height="4" fill="#8a5a3b"/><rect x="1001" y="748" width="138" height="4" fill="#8a5a3b"/></g>
+<!-- G2 reading hall + audiobooks -->
+<rect class="room" x="1155" y="652" width="150" height="108"/>
+<path d="M1218 684L1242 684L1272 732L1188 732Z" fill="#ffe2a0" opacity=".55"/><path d="M1230 652v20" stroke="#22252A" stroke-width="2"/><path d="M1216 684L1222 672H1238L1244 684Z" fill="#C86D51"/>
+<rect x="1166" y="722" width="5" height="36" fill="#4A6B5D"/><rect x="1166" y="740" width="20" height="5" fill="#4A6B5D"/><rect x="1289" y="722" width="5" height="36" fill="#4A6B5D"/><rect x="1274" y="740" width="20" height="5" fill="#4A6B5D"/>
+<rect x="1180" y="728" width="100" height="6" rx="2" fill="#8a5a3b"/><rect x="1186" y="734" width="4" height="24" fill="#8a5a3b"/><rect x="1270" y="734" width="4" height="24" fill="#8a5a3b"/>
+<path d="M1212 728q9-8 18-2q9-6 18 2v2h-36z" fill="#FFFDF9" stroke="#22252A" stroke-width="1.5"/>
+<g fill="none" stroke="#4A6A8A" stroke-width="3" stroke-linecap="round"><path d="M1262 706a10 10 0 0120 0"/><path class="wv" d="M1290 698q5 6 0 12" stroke-width="2"/><path class="wv" d="M1297 694q8 10 0 20" stroke-width="2"/></g><rect x="1258" y="703" width="7" height="10" rx="2" fill="#4A6A8A"/><rect x="1279" y="703" width="7" height="10" rx="2" fill="#4A6A8A"/>
+<!-- G3 book shop -->
+<rect class="room" x="1315" y="652" width="150" height="108"/>
+<rect x="1328" y="664" width="14" height="22" fill="#C86D51"/><rect x="1346" y="664" width="14" height="22" fill="#4A6A8A"/><rect x="1364" y="664" width="14" height="22" fill="#B7791F"/><rect x="1382" y="664" width="14" height="22" fill="#4A6B5D"/><rect x="1325" y="686" width="74" height="3" fill="#8a5a3b"/>
+<path d="M1435 652v10" stroke="#22252A" stroke-width="1.5"/><circle cx="1435" cy="676" r="14" fill="#B7791F"/><path d="M1427 672c2.7-1.6 5.5-1.6 8 0 2.5-1.6 5.3-1.6 8 0v9c-2.7-1.6-5.5-1.6-8 0-2.5-1.6-5.3-1.6-8 0zM1435 672v9" fill="none" stroke="#FFFDF9" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="1336" y="708" width="30" height="8" fill="#4A6B5D"/><rect x="1338" y="700" width="26" height="8" fill="#efe1c6"/><rect x="1337" y="692" width="28" height="8" fill="#B7791F"/><rect x="1404" y="706" width="32" height="10" fill="#3d4a63"/><rect x="1406" y="698" width="28" height="8" fill="#C86D51"/>
+<rect x="1325" y="722" width="130" height="38" fill="#C86D51"/><rect x="1321" y="716" width="138" height="7" rx="2" fill="#8a5a3b"/><rect x="1333" y="731" width="114" height="22" fill="url(#horn)" opacity=".8"/>
+<!-- U1 coworking -->
+<rect class="room" x="995" y="506" width="150" height="118"/>
+<circle cx="1122" cy="530" r="13" fill="#FFFDF9" stroke="#22252A" stroke-width="2"/><path id="hh" d="M1122 530V522" stroke="#22252A" stroke-width="2.6" stroke-linecap="round"/><path id="mh" d="M1122 530V519" stroke="#C86D51" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1009 584H1025L1022 598H1012Z" fill="#C86D51"/><path d="M1017 584c-8-6-10-16-4-22 4 8 6 14 4 22zM1017 584c6-8 14-10 18-6-6 4-10 6-18 6z" fill="#4A6B5D"/>
+<rect x="1003" y="598" width="134" height="6" rx="2" fill="#8a5a3b"/><rect x="1010" y="604" width="5" height="20" fill="#8a5a3b"/><rect x="1125" y="604" width="5" height="20" fill="#8a5a3b"/>
+<rect x="1030" y="594" width="44" height="4" rx="1" fill="#3d4a63"/><rect class="scr" x="1036" y="566" width="32" height="26" rx="2"/><path class="code" d="M1041 573h14M1041 579h20M1041 585h10" stroke="#4A6A8A" stroke-width="2"/>
+<rect x="1078" y="594" width="44" height="4" rx="1" fill="#3d4a63"/><rect class="scr" x="1084" y="566" width="32" height="26" rx="2"/><path class="code" d="M1089 586l6-7 5 4 9-9" stroke="#4A6B5D" stroke-width="2" fill="none"/>
+<rect x="1126" y="587" width="9" height="11" rx="2" fill="#FFFDF9" stroke="#22252A" stroke-width="1.4"/><g fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-linecap="round"><path class="stm" d="M1129 583q-2-3 0-6"/><path class="stm" d="M1132 583q2-3 0-6"/></g>
+<!-- U2 conference -->
+<rect class="room" x="1155" y="506" width="150" height="118"/>
+<rect x="1178" y="518" width="104" height="56" rx="3" fill="#2b3550"/><path class="chart" pathLength="1" d="M1188 562L1208 546L1224 554L1244 536L1270 528" stroke="#8FD3BE" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="1227" y="574" width="6" height="8" fill="#2b3550"/>
+<g id="heads"></g>
+<!-- U3 classroom -->
+<rect class="room" x="1315" y="506" width="150" height="118"/>
+<g id="chess"></g>
+<g class="kn"><path d="M1328 563h8l-1-4c1-1 2-3 1-6l-3-1-4 3 1 2 2-1-3 4z" fill="#B7791F" stroke="#22252A" stroke-width="1"/></g>
+<rect x="1388" y="516" width="66" height="52" rx="3" fill="#33473d"/>
+<g fill="none" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"><rect class="aid" pathLength="1" x="1406" y="528" width="30" height="28" rx="4"/><path class="aid" pathLength="1" d="M1412 549l5-14 5 14M1414 544h6M1429 535v14M1412 528v-5M1421 528v-5M1430 528v-5M1412 556v5M1421 556v5M1430 556v5"/></g>
+<circle cx="1352" cy="586" r="7" fill="#B7791F"/><rect x="1343" y="593" width="18" height="14" rx="5" fill="#B7791F"/><circle cx="1414" cy="586" r="7" fill="#4A6A8A"/><rect x="1405" y="593" width="18" height="14" rx="5" fill="#4A6A8A"/>
+<rect x="1328" y="600" width="48" height="5" fill="#8a5a3b"/><rect x="1332" y="605" width="4" height="19" fill="#8a5a3b"/><rect x="1368" y="605" width="4" height="19" fill="#8a5a3b"/>
+<rect x="1390" y="600" width="48" height="5" fill="#8a5a3b"/><rect x="1394" y="605" width="4" height="19" fill="#8a5a3b"/><rect x="1430" y="605" width="4" height="19" fill="#8a5a3b"/>
+<path d="M1453 574v48M1445 622h16" stroke="#22252A" stroke-width="2"/><rect x="1449" y="562" width="8" height="13" rx="4" fill="#22252A"/>
+<!-- glass, frames, glow -->
+<g id="refl"></g>
+<g class="frs" stroke-width="5"><rect x="995" y="506" width="150" height="118"/><rect x="1155" y="506" width="150" height="118"/><rect x="1315" y="506" width="150" height="118"/><rect x="995" y="652" width="150" height="108"/><rect x="1155" y="652" width="150" height="108"/><rect x="1315" y="652" width="150" height="108"/></g>
+<!-- evening: lanterns + ticket -->
+<g id="lan"><rect x="756" y="700" width="6" height="100" fill="#3a2f2a"/><rect x="1560" y="700" width="6" height="100" fill="#3a2f2a"/><path d="M759 706Q1162 820 1563 706" stroke="#3a2f2a" stroke-width="2" fill="none"/><g id="bulbs"></g></g>
+<g class="tk3"><g transform="rotate(-7 1180 380)"><rect x="1095" y="335" width="176" height="92" rx="12" fill="#FFFDF9" stroke="#22252A" stroke-width="3"/><path d="M1222 340v82" stroke="#22252A" stroke-width="2" stroke-dasharray="5 5"/><g id="tq"></g><path d="M1170 362h40M1170 378h30M1170 394h36" stroke="#C86D51" stroke-width="5" stroke-linecap="round"/><circle cx="1246" cy="381" r="13" fill="#E3B860"/><path d="M1246 372l2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9z" fill="#FFFDF9"/></g></g>
+<g id="frontpop"></g>
+</g>
+<g class="pl"><path class="trail" d="M760 560C900 470 1020 420 1200 300" fill="none" stroke="#F3EAD6" stroke-width="3" opacity=".7"/><path d="M1196 300l70-24-28 62-12-24zM1226 314l40-38" fill="#FFFDF9" stroke="#22252A" stroke-width="3.5" stroke-linejoin="round"/></g>
+</svg>
+</div>
+
+<!-- ============ header ============ -->
+<header class="top" id="top">
+<div class="pillbar"><a class="logo" href="#dawn" aria-label="Aitmatov Hub"><svg aria-hidden="true"><use href="#mark"/></svg><span>AITMATOV<small>HUB</small></span></a></div>
+<div class="pillbar">
+<div class="lang" role="group" aria-label="Тил / Язык"><button type="button" data-l="ky" aria-pressed="true">KY</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+<a class="btn pri" data-p="/login" href="https://aitmatov-hub.kg/ky/login" data-ru="Регистрация">Катталуу</a>
+<a class="round" data-p="/login" href="https://aitmatov-hub.kg/ky/login" aria-label="Кирүү" data-ru-label="Войти" title="Кирүү / Войти"><svg class="ic"><use href="#i-in"/></svg></a>
+</div>
+</header>
+
+<!-- ============ the day ============ -->
+<main id="main">
+<section class="ch" id="dawn" aria-labelledby="h1" style="--dot:#E8A24A">
+<div class="card hero">
+<p class="when"><b>07:00</b><span data-ru="Рассвет · Хаб открывается">Таң · Хаб ачылат</span></p>
+<span class="kick" data-ru="Талас · на родине Чингиза Айтматова">Талас · Чыңгыз Айтматовдун мекени</span>
+<h1 id="h1" data-ru="Образование — <em>самая мощная инвестиция</em> в будущее">Билим — келечектин <em>эң күчтүү инвестициясы</em></h1>
+<p class="lead" data-ru="Проживите с нами один день: книги утром, коворкинг в полдень, курсы после обеда, мероприятия вечером. Всё — в одном здании в Таласе.">Биз менен бир күн өткөрүңүз: эртең менен китеп, түштө коворкинг, түштөн кийин курстар, кечинде иш-чаралар. Баары — Таластагы бир имаратта.</p>
+<div class="ctas">
+<a class="btn pri wide" data-p="/login" href="https://aitmatov-hub.kg/ky/login"><span data-ru="Регистрация — бесплатно">Катталуу — акысыз</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+<a class="btn sec wide" href="#night"><span data-ru="Как это работает">Кантип иштейт</span></a>
+</div>
+<p class="ask" data-ru="Что хотите сделать?">Эмне кылгыңыз келет?</p>
+<div class="picks">
+<a class="pk zl" data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><svg class="ic"><use href="#i-book"/></svg><span><span data-ru="Взять книгу">Китеп алуу</span><small data-ru="каталог">каталог</small></span></a>
+<a class="pk zc" data-p="/login?next=%2Faccount%2Fbooking%3Ftype%3DCOWORKING" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Fbooking%3Ftype%3DCOWORKING"><svg class="ic"><use href="#i-laptop"/></svg><span><span data-ru="Рабочее место">Жумуш орду</span><small data-ru="коворкинг">коворкинг</small></span></a>
+<a class="pk zh" data-p="/login?next=%2Faccount%2Fbooking%3Ftype%3DCONFERENCE" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Fbooking%3Ftype%3DCONFERENCE"><svg class="ic"><use href="#i-screen"/></svg><span><span data-ru="Снять зал">Зал брондоо</span><small data-ru="конференц-зал">конференц-зал</small></span></a>
+<a class="pk zo" href="#afternoon"><svg class="ic"><use href="#i-cap"/></svg><span><span data-ru="Выбрать курс">Курс тандоо</span><small data-ru="ОРТ, шахматы, ИИ">ЖРТ, шахмат, ИИ</small></span></a>
+</div>
+<a class="hint" href="#morning"><i aria-hidden="true"></i><span data-ru="Листайте — и день начнётся">Сыдырыңыз — күн башталат</span></a>
+</div>
+</section>
+
+<section class="ch" id="morning" aria-labelledby="h-lib" style="--dot:#C86D51">
+<div class="card" style="--zc:var(--lib)">
+<p class="when"><b>09:00</b><span data-ru="Утро · тихий читальный зал">Эртең менен · тынч окуу залы</span></p>
+<div class="zone-h"><svg class="ic zl"><use href="#i-book"/></svg><h2 id="h-lib" data-ru="Библиотека">Китепкана</h2></div>
+<p class="lead" data-ru="Начните день с книги: читайте в зале, берите домой или слушайте.">Күндү китептен баштаңыз: залда окуңуз, үйгө алып кетиңиз же угуңуз.</p>
+<ul class="specs">
+<li><svg class="ic"><use href="#i-book"/></svg><span data-ru="Читальный зал и книги на дом">Окуу залы жана үйгө китеп</span></li>
+<li><svg class="ic"><use href="#i-head"/></svg><span data-ru="Аудиокниги">Аудиокитептер</span></li>
+<li><svg class="ic"><use href="#i-cart"/></svg><span data-ru="Книжный магазин">Китеп дүкөнү</span></li>
+<li><svg class="ic"><use href="#i-chat"/></svg><span data-ru="Книжный клуб">Китеп клубу</span></li>
+</ul>
+<a class="btn pri" data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><span data-ru="Открыть каталог">Каталогду ачуу</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+<div class="card">
+<h3 data-ru="Полка Айтматова">Айтматовдун текчеси</h3>
+<p class="lead" data-ru="Хаб носит имя писателя — его книги ждут вас.">Хаб жазуучунун атын алып жүрөт — анын китептери сизди күтүп турат.</p>
+<ul class="shelf" aria-label="Айтматов">
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#C86D51;color:#1f140f"><b data-ru="Джамиля">Жамийла</b><span data-ru="повесть">повесть</span></div><div class="yr">1958</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#2C3A4E;color:#F4EFE6"><b data-ru="Тополёк мой в красной косынке">Делбирим</b><span data-ru="повесть">повесть</span></div><div class="yr">1961</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#4A6B5D;color:#F4EFE6"><b data-ru="Первый учитель">Биринчи мугалим</b><span data-ru="повесть">повесть</span></div><div class="yr">1962</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#D9A441;color:#1f170a"><b data-ru="Материнское поле">Саманчынын жолу</b><span data-ru="повесть">повесть</span></div><div class="yr">1963</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#8E4630;color:#F4EFE6"><b data-ru="Прощай, Гульсары!">Гүлсарат</b><span data-ru="повесть">повесть</span></div><div class="yr">1966</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#ECE6DA;color:#2C3A4E"><b data-ru="Белый пароход">Ак кеме</b><span data-ru="повесть">повесть</span></div><div class="yr">1970</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#4A6A8A;color:#F4EFE6"><b data-ru="Пегий пёс, бегущий краем моря">Деңиз бойлой жорткон ала дөбөт</b><span data-ru="повесть">повесть</span></div><div class="yr">1977</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#22252A;color:#E3B860"><b data-ru="И дольше века длится день">Кылым карытар бир күн</b><span data-ru="роман">роман</span></div><div class="yr">1980</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#6E2E25;color:#F3D9B8"><b data-ru="Плаха">Кыямат</b><span data-ru="роман">роман</span></div><div class="yr">1986</div></a></li>
+<li><a data-p="/login?next=%2Faccount%2Flibrary" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Flibrary"><div class="cv" style="background:#3E4D6E;color:#F4EFE6"><b data-ru="Тавро Кассандры">Кассандра тамгасы</b><span data-ru="роман">роман</span></div><div class="yr">1994</div></a></li>
+</ul>
+</div>
+</section>
+
+<section class="ch" id="noon" aria-labelledby="h-sp" style="--dot:#4A6A8A">
+<div class="card" style="--zc:var(--cow)">
+<p class="when"><b>12:00</b><span data-ru="Полдень · время работать">Түш · иштей турган убак</span></p>
+<div class="zone-h"><svg class="ic zc"><use href="#i-laptop"/></svg><h2 id="h-sp" data-ru="Коворкинг">Коворкинг</h2></div>
+<span class="tag" style="align-self:flex-start" data-ru="2 кабинета">2 кабинет</span>
+<ul class="specs">
+<li><svg class="ic"><use href="#i-laptop"/></svg><span data-ru="Тихое рабочее место">Тынч жумуш орду</span></li>
+<li><svg class="ic"><use href="#i-clock"/></svg><span data-ru="На час, день или месяц">Саат, күн же ай боюнча</span></li>
+<li><svg class="ic"><use href="#i-qr"/></svg><span data-ru="Вход по QR-билету">QR-билет менен кирүү</span></li>
+</ul>
+<a class="btn pri" data-p="/login?next=%2Faccount%2Fbooking%3Ftype%3DCOWORKING" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Fbooking%3Ftype%3DCOWORKING"><span data-ru="Забронировать место">Орун брондоо</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+<div class="card" style="--zc:var(--hal)">
+<div class="zone-h"><svg class="ic zh"><use href="#i-screen"/></svg><h2 data-ru="Конференц-залы">Конференц-залдар</h2></div>
+<span class="tag" style="align-self:flex-start" data-ru="2 зала в аренду">2 зал, ижарага</span>
+<ul class="specs">
+<li><svg class="ic"><use href="#i-users"/></svg><span data-ru="Тренинги, презентации, встречи">Тренинг, презентация, жолугушуулар</span></li>
+<li><svg class="ic"><use href="#i-cal"/></svg><span data-ru="Свободное время — онлайн">Бош убакыт — онлайн</span></li>
+<li><svg class="ic"><use href="#i-bell"/></svg><span data-ru="Напоминания в Telegram">Эскертмелер Telegram аркылуу</span></li>
+</ul>
+<a class="btn pri" data-p="/login?next=%2Faccount%2Fbooking%3Ftype%3DCONFERENCE" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Fbooking%3Ftype%3DCONFERENCE"><span data-ru="Посмотреть свободное время">Бош убакытты көрүү</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+<a class="allsp" data-p="/spaces" href="https://aitmatov-hub.kg/ky/spaces"><span data-ru="Все помещения, цены и оснащение">Бардык мейкиндиктер, баалар жана жабдуулар</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+</section>
+
+<section class="ch" id="afternoon" aria-labelledby="h-cr" style="--dot:#B7791F">
+<div class="card">
+<p class="when"><b>15:00</b><span data-ru="После обеда · время учиться">Түштөн кийин · окуй турган убак</span></p>
+<h2 id="h-cr" data-ru="Курсы от опытных партнёров">Тажрыйбалуу өнөктөштөрдөн курстар</h2>
+<p class="lead" data-ru="Ведут известные специалисты страны. Цена и расписание — на странице курса; список скоро пополнится.">Өлкөнүн белгилүү адистери жүргүзөт. Баасы жана жадыбалы — курстун баракчасында; тизме жакында толукталат.</p>
+<div class="cg">
+<div class="co zo"><svg class="ic"><use href="#i-cap"/></svg><h3 data-ru="Подготовка к ОРТ">ЖРТга даярдоо</h3><span data-ru="Расписание скоро">Жадыбал жакында</span></div>
+<div class="co zc"><svg class="ic"><use href="#i-chess"/></svg><h3 data-ru="Шахматы">Шахмат</h3><span data-ru="Расписание скоро">Жадыбал жакында</span></div>
+<div class="co zh"><svg class="ic"><use href="#i-ai"/></svg><h3 data-ru="Искусственный интеллект">Жасалма интеллект</h3><span data-ru="Расписание скоро">Жадыбал жакында</span></div>
+<div class="co zl"><svg class="ic"><use href="#i-mic"/></svg><h3 data-ru="Ораторское искусство">Чечендик өнөр</h3><span data-ru="Расписание скоро">Жадыбал жакында</span></div>
+</div>
+</div>
+<div class="card lead-s">
+<p class="words" aria-hidden="true"><span data-ru="Думай.">Ойлон.</span><span data-ru="Говори.">Сүйлө.</span><span data-ru="Веди.">Жетекте.</span></p>
+<h2 data-ru="Школа лидеров">Лидерлер мектеби</h2>
+<p data-ru="Программа для молодёжи.">Жаштар үчүн программа.</p>
+<ul>
+<li><svg class="ic"><use href="#i-star"/></svg><span data-ru="Критическое и интеллектуальное мышление">Сын көз караш жана интеллектуалдык ой жүгүртүү</span></li>
+<li><svg class="ic"><use href="#i-mic"/></svg><span data-ru="Ораторское искусство и умение донести идею">Чечендик өнөр жана идеяны жеткирүү</span></li>
+<li><svg class="ic"><use href="#i-users"/></svg><span data-ru="Поездка в Жогорку Кенеш и встречи с предпринимателями">Жогорку Кеңешке сапар жана ишкерлер менен жолугушуу</span></li>
+</ul>
+<a class="btn pri" data-p="/login" href="https://aitmatov-hub.kg/ky/login"><span data-ru="Оставить заявку">Өтүнмө калтыруу</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+</section>
+
+<section class="ch" id="evening" aria-labelledby="h-ev" style="--dot:#A85F6E">
+<div class="card cal">
+<p class="when"><b>18:00</b><span data-ru="Вечер · зажигаются огни">Кеч · оттор күйөт</span></p>
+<h2 id="h-ev" data-ru="Мероприятия">Иш-чаралар</h2>
+<p class="lead" data-ru="Ваш QR-код — входной билет. Займите место в кабинете.">QR-кодуңуз — кирүү билети. Орунду кабинеттен ээлеңиз.</p>
+<div class="chips" role="group" aria-label="Аудитория" data-ru-label="Аудитория"><button type="button" aria-pressed="true" data-ru="Все">Баары</button><button type="button" aria-pressed="false" data-ru="Школьники">Мектеп окуучулары</button><button type="button" aria-pressed="false" data-ru="Студенты">Студенттер</button><button type="button" aria-pressed="false" data-ru="Для всех">Бардыгы үчүн</button></div>
+<h3><b id="mon"></b><span class="tag" data-ru="Афиша">Афиша</span></h3>
+<div class="g7" id="cal"></div>
+<div class="empty"><svg class="ic"><use href="#i-bell"/></svg><div><b data-ru="Пока нет опубликованных мероприятий.">Азырынча жарыяланган иш-чаралар жок.</b><span data-ru="Скоро появятся — зарегистрируйтесь, и напоминание придёт в Telegram.">Жакында пайда болот — катталсаңыз, эскертме Telegram аркылуу келет.</span></div></div>
+<a class="btn pri" data-p="/login?next=%2Faccount%2Fevents" href="https://aitmatov-hub.kg/ky/login?next=%2Faccount%2Fevents"><span data-ru="Мои мероприятия">Менин иш-чараларым</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+</section>
+
+<section class="ch" id="night" aria-labelledby="h-how" style="--dot:#3E4D6E">
+<div class="card">
+<p class="when"><b>21:00</b><span data-ru="Ночь · время мечтать о завтра">Түн · эртеңки күндү ойлой турган убак</span></p>
+<h2 id="h-how" data-ru="Четыре шага — и Хаб ваш">Төрт кадам — жана Хаб сиздики</h2>
+<ol class="steps">
+<li><span class="n"><svg class="ic"><use href="#i-phone"/></svg><b>01</b></span><h3 data-ru="Зарегистрируйтесь">Катталыңыз</h3><p data-ru="По номеру телефона и SMS-коду — без пароля.">Телефон номериңиз жана SMS код менен — сырсөзсүз.</p></li>
+<li><span class="n"><svg class="ic"><use href="#i-qr"/></svg><b>02</b></span><h3 data-ru="Получите QR-билет">QR-билет алыңыз</h3><p data-ru="Читательский билет в телефоне — на входе и при получении книги.">Окурман билетиңиз телефонуңузда — кирүүдө жана китеп алууда.</p></li>
+<li><span class="n"><svg class="ic"><use href="#i-cal"/></svg><b>03</b></span><h3 data-ru="Бронируйте онлайн">Онлайн брондоңуз</h3><p data-ru="Книгу, коворкинг, зал или место на мероприятии.">Китеп, коворкинг, зал же иш-чарага орун.</p></li>
+<li><span class="n"><svg class="ic"><use href="#i-bell"/></svg><b>04</b></span><h3 data-ru="Приходите в Хаб">Хабга келиңиз</h3><p data-ru="Покажите QR-код. Напоминания придут в Telegram.">QR-кодду көрсөтүңүз. Эскертмелер Telegram аркылуу келет.</p></li>
+</ol>
+</div>
+<div class="card" id="faq">
+<h2 data-ru="Частые вопросы">Көп берилүүчү суроолор</h2>
+<div class="faq">
+<details open><summary data-ru="Регистрация платная?">Катталуу акылуубу?</summary><p data-ru="Нет, регистрация бесплатная. Нужен только номер телефона.">Жок, катталуу акысыз. Телефон номериңиз гана керек.</p></details>
+<details><summary data-ru="Нужен ли пароль?">Сырсөз керекпи?</summary><p data-ru="Нет. Вход по номеру телефона и SMS-коду.">Жок. Телефон номери жана SMS код менен киресиз.</p></details>
+<details><summary data-ru="Можно ли брать книги домой?">Китепти үйгө алып кетсе болобу?</summary><p data-ru="Да. Забронируйте книгу в кабинете и заберите её по QR-коду.">Ооба. Китепти кабинеттен брондоп, QR-код менен алып кетесиз.</p></details>
+<details><summary data-ru="Зачем нужен QR-билет?">QR-билет эмне үчүн керек?</summary><p data-ru="Это ваш читательский билет: вход в Хаб, получение книг и вход на мероприятия.">Бул сиздин окурман билетиңиз: Хабга кирүү, китеп алуу жана иш-чараларга кирүү.</p></details>
+<details><summary data-ru="Как приходят напоминания?">Эскертмелер кантип келет?</summary><p data-ru="В Telegram — о брони, книгах и мероприятиях.">Telegram аркылуу — брон, китеп жана иш-чаралар боюнча.</p></details>
+<details><summary data-ru="Где посмотреть цены на залы и коворкинг?">Залдардын жана коворкингдин баасын кайдан көрөм?</summary><p data-ru="На странице «Пространства»: все помещения, цены и оснащение.">«Мейкиндиктер» баракчасында: бардык бөлмөлөр, баалар жана жабдуулар.</p></details>
+</div>
+</div>
+<div class="card final">
+<h2 data-ru="Завтра — ваш день в Хабе">Эртең — Хабдагы сиздин күнүңүз</h2>
+<div class="ticket"><svg id="qr" viewBox="0 0 25 25" aria-hidden="true"></svg><div><b data-ru="Читательский билет">Окурман билети</b><span data-ru="Бесплатно · телефон и SMS-код · напоминания в Telegram">Акысыз · телефон жана SMS код · Telegram эскертмелери</span></div></div>
+<a class="btn pri wide" data-p="/login" href="https://aitmatov-hub.kg/ky/login"><span data-ru="Получить билет">Билет алуу</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+</div>
+<footer class="card foot" id="contacts">
+<a class="logo" href="#dawn"><svg aria-hidden="true"><use href="#mark"/></svg><span>AITMATOV<small>HUB</small></span></a>
+<p data-ru="Инновационный образовательный хаб имени Чингиза Айтматова.">Чыңгыз Айтматов атындагы Инновациялык билим хабы.</p>
+<div class="fg">
+<div><h4 data-ru="Контакты">Байланыш</h4><p style="display:flex;gap:8px;align-items:center"><svg class="ic"><use href="#i-pin"/></svg><span data-ru="г. Талас">Талас ш.</span></p><p style="font-size:14px" data-ru="Адрес и часы работы скоро будут опубликованы.">Дарек жана иш убактысы жакында жарыяланат.</p></div>
+<div><h4 data-ru="Соцсети">Социалдык тармактар</h4><span class="soon" data-ru="Скоро">Жакында</span></div>
+</div>
+<div><h4 data-ru="Разделы">Бөлүмдөр</h4><ul><li><a href="#morning" data-ru="Библиотека">Китепкана</a></li><li><a data-p="/spaces" href="https://aitmatov-hub.kg/ky/spaces" data-ru="Пространства">Мейкиндиктер</a></li><li><a href="#afternoon" data-ru="Курсы">Курстар</a></li><li><a href="#evening" data-ru="Мероприятия">Иш-чаралар</a></li><li><a href="#faq" data-ru="Вопросы">Суроолор</a></li></ul></div>
+<div class="copy"><span>© 2026 <span data-ru="Айтматов Хаб">Айтматов Хаб</span></span><span data-ru="Образование — самая мощная инвестиция в будущее">Билим — келечектин эң күчтүү инвестициясы</span></div>
+</footer>
+</section>
+</main>
+
+<!-- ============ time dial = navigation ============ -->
+<nav class="dial" id="dial" aria-label="Күндүн убактысы" data-ru-label="Время дня">
+<svg class="arc" viewBox="0 0 300 170" aria-hidden="true"><path d="M30 150A120 120 0 0 1 270 150"/><path class="done" id="done" d="M30 150A120 120 0 0 1 270 150" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+<span class="mk" id="mk"></span><span class="trk" aria-hidden="true"></span><span class="dot" id="dot" aria-hidden="true"></span>
+<ol>
+<li><a href="#dawn" style="left:30px;top:150px" aria-label="07:00 — Хаб ачылат" data-ru-label="07:00 — Хаб открывается"><svg class="ic"><use href="#i-rise"/></svg><span><b>07</b><i>:00</i></span></a></li>
+<li><a href="#morning" style="left:53px;top:79px" aria-label="09:00 — Китепкана" data-ru-label="09:00 — Библиотека"><svg class="ic"><use href="#i-book"/></svg><span><b>09</b><i>:00</i></span></a></li>
+<li><a href="#noon" style="left:113px;top:36px" aria-label="12:00 — Коворкинг жана залдар" data-ru-label="12:00 — Коворкинг и залы"><svg class="ic"><use href="#i-laptop"/></svg><span><b>12</b><i>:00</i></span></a></li>
+<li><a href="#afternoon" style="left:187px;top:36px" aria-label="15:00 — Курстар" data-ru-label="15:00 — Курсы"><svg class="ic"><use href="#i-cap"/></svg><span><b>15</b><i>:00</i></span></a></li>
+<li><a href="#evening" style="left:247px;top:79px" aria-label="18:00 — Иш-чаралар" data-ru-label="18:00 — Мероприятия"><svg class="ic"><use href="#i-ticket"/></svg><span><b>18</b><i>:00</i></span></a></li>
+<li><a href="#night" style="left:270px;top:150px" aria-label="21:00 — Кантип кошулуу" data-ru-label="21:00 — Как присоединиться"><svg class="ic"><use href="#i-moon"/></svg><span><b>21</b><i>:00</i></span></a></li>
+</ol>
+<div class="clk" aria-live="off"><b id="clock">07:00</b><span id="clabel">Хаб ачылат</span></div>
+<p class="now" id="now"></p>
+</nav>
+
+<script>
+{
+const S='https://aitmatov-hub.kg/',D=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+let seed=20261205;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+/* ---------- build the decorative scene ---------- */
+const P=[[-700,700],[-560,520],[-430,580],[-300,450],[-170,540],[-40,470],[90,560],[230,420],[360,520],[470,480],[600,560],[740,430],[860,500],[980,380],[1110,500],[1230,440],[1330,520],[1450,360],[1580,470],[1700,420],[1830,520],[1960,440],[2100,540],[2300,480],[2300,700]];
+$('#mt1').setAttribute('d','M'+P.map(p=>p.join(' ')).join('L')+'Z');
+let sn='';for(let i=1;i<P.length-1;i++){const[x,y]=P[i];if(y>=480)continue;const[ax,ay]=P[i-1],[bx,by]=P[i+1],f=.3,L=[x+(ax-x)*f,y+(ay-y)*f],R=[x+(bx-x)*f,y+(by-y)*f];
+sn+=`M${x} ${y}L${L[0]} ${L[1]}L${L[0]+(R[0]-L[0])*.3} ${L[1]-12}L${L[0]+(R[0]-L[0])*.55} ${(L[1]+R[1])/2+4}L${L[0]+(R[0]-L[0])*.78} ${R[1]-10}L${R[0]} ${R[1]}Z`}
+$('#sn1').setAttribute('d',sn);
+const P2=[[-700,700],[-520,600],[-340,640],[-120,570],[120,640],[330,590],[560,650],[790,580],[1000,640],[1260,600],[1520,650],[1760,590],[2000,640],[2300,610],[2300,700]];
+$('#mt2').setAttribute('d','M'+P2.map(p=>p.join(' ')).join('L')+'Z');
+let st='';for(let i=0;i<110;i++){const x=-300+rnd()*2200,y=10+rnd()*560,r=(rnd()*1.6+.6).toFixed(1);st+=`<circle cx="${x|0}" cy="${y|0}" r="${r}" fill="#fff8e6"${rnd()>.6?' class="tw" style="animation-delay:-'+(rnd()*3).toFixed(1)+'s"':''}/>`}
+$('#stars').innerHTML=st;
+const pop=(x,b,h,w,c)=>`<path d="M${x} ${b}V${b-h*.2}" stroke="var(--tr2)" stroke-width="${Math.max(2,w*.2)}"/><path class="${c}" d="M${x} ${b-h*.1}c${-w} ${-h*.3} ${-w*.8} ${-h*.75} 0 ${-h*.9}c${w*.8} ${h*.15} ${w} ${h*.6} 0 ${h*.9}z"/><path d="M${x} ${b-h*.1}V${b-h}c${w*.8} ${h*.15} ${w} ${h*.6} 0 ${h*.9}z" fill="#fff" opacity=".1"/>`;
+let fp='';for(let x=-650;x<2300;x+=14+rnd()*22){if(x>820&&x<1500)continue;fp+=pop(x|0,708+rnd()*14,26+rnd()*30,5,'tr')}
+$('#farpop').innerHTML=`<g opacity=".6">${fp}</g>`;
+let bp='';[1010,1060,1120,1250,1310,1430].forEach(x=>bp+=pop(x,775,300+rnd()*50,26,'tr'));$('#backpop').innerHTML=bp;
+let mp='';for(let x=430;x<850;x+=34+rnd()*14)mp+=pop(x|0,776,150+rnd()*90,22,'tr');for(let x=1505;x<2100;x+=34+rnd()*14)mp+=pop(x|0,778,150+rnd()*90,22,'tr');$('#midpop').innerHTML=mp;
+$('#frontpop').innerHTML=pop(640,1020,540,38,'tr2')+pop(728,1040,460,32,'tr2')+pop(1620,1030,520,36,'tr2')+pop(1712,1050,560,40,'tr2')+pop(-60,1040,600,40,'tr2')+pop(2050,1040,600,40,'tr2');
+const bc=['#C86D51','#4A6A8A','#B7791F','#4A6B5D','#2C3A4E','#E3B860','#8E4630','#efe1c6'];
+let bk='',n=0;[684,716,748].forEach(y=>{let x=1007;while(x<1128){const w=6+Math.round(rnd()*5),h=18+Math.round(rnd()*9);if(x+w>1133)break;bk+=`<rect class="bk" style="--i:${n++}" x="${x}" y="${y-h}" width="${w}" height="${h}" rx="1" fill="${bc[Math.floor(rnd()*bc.length)]}"/>`;x+=w+1+(rnd()>.85?5:0)}});
+$('#books').innerHTML=bk;
+let hd='';[1175,1205,1235,1265,1293].forEach((x,i)=>{const c=i%2?'#3d5c4f':'#4A6B5D';hd+=`<g class="hd" style="--i:${i}"><circle cx="${x}" cy="600" r="9" fill="${c}"/><rect x="${x-11}" y="608" width="22" height="16" rx="6" fill="${c}"/></g>`});$('#heads').innerHTML=hd;
+let cs='<rect x="1323" y="514" width="56" height="56" fill="#8a5a3b"/>';for(let r=0;r<4;r++)for(let c=0;c<4;c++)cs+=`<rect x="${1325+c*13}" y="${516+r*13}" width="13" height="13" fill="${(r+c)%2?'#4A6A8A':'#F4EFE6'}"/>`;
+cs+='<circle cx="1357.5" cy="535.5" r="4" fill="#22252A"/><circle cx="1370.5" cy="522.5" r="4" fill="#22252A"/><circle cx="1344.5" cy="548.5" r="4" fill="#FFFDF9" stroke="#22252A"/>';$('#chess').innerHTML=cs;
+let rf='';[[995,506,118],[1155,506,118],[1315,506,118],[995,652,108],[1155,652,108],[1315,652,108]].forEach(([x,y,h])=>rf+=`<path class="refl" d="M${x+96} ${y}h26l-56 ${h}h-26z"/><path class="refl" d="M${x+130} ${y}h8l-56 ${h}h-8z"/>`);$('#refl').innerHTML=rf;
+let bl='';const bcol=['#ffd27a','#f4a07a','#a8e0cf','#ffe9b0'];for(let i=1;i<20;i++){const t=i/20,x=(1-t)*(1-t)*759+2*(1-t)*t*1162+t*t*1563,y=(1-t)*(1-t)*706+2*(1-t)*t*820+t*t*706,c=bcol[i%4];bl+=`<g class="bulb" style="--i:${i}"><circle cx="${x|0}" cy="${(y|0)+6}" r="14" fill="${c}" opacity=".3"/><circle cx="${x|0}" cy="${(y|0)+6}" r="5.5" fill="${c}"/></g>`}$('#bulbs').innerHTML=bl;
+/* decorative QR (ticket + scene ticket) */
+const fin=(x,y,c,b)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${c}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="${b}"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${c}"/>`;
+let cells='';for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!f&&rnd()>.52)cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+$('#qr').innerHTML=`<g fill="#22252A">${cells}</g>${fin(0,0,'#22252A','#FFFDF9')}${fin(18,0,'#22252A','#FFFDF9')}${fin(0,18,'#22252A','#FFFDF9')}<rect x="9.5" y="9.5" width="6" height="6" rx="1" fill="#C86D51"/>`;
+$('#tq').innerHTML=`<g transform="translate(1110 352) scale(2.3)">${$('#qr').innerHTML}</g>`;
+
+/* ---------- the day: keyframes ---------- */
+const CV=['s1','s2','s3','sun','m1','sn','m2','g1','g2','tr','tr2','bd','fr','room','cl','pa'],NV=['star','lamp','eve','refl','bird'];
+const K=[
+['#3a3f6e #b77a8c #f2b48a #f6a35c #77698f #f3d6c6 #8f7287 #a88a72 #b9997a #5e5068 #3f3550 #2e3a5c #eadccd #f6dcb4 #f3c2a6 #d9b99a',[.55,.6,0,.08,.6],[1,1130,600]],
+['#6b98c9 #a8c8e0 #e9eee8 #f8d27a #8ea3bf #fbf8f2 #7fa08a #a9bf86 #bccb92 #4c7a5f #355a47 #2b3a55 #f4efe6 #fbf3e3 #fffdf9 #e6d8bf',[0,.05,0,.3,1],[1.75,1230,702]],
+['#5f8fc2 #9cc0dd #dfeaee #fbe7b0 #92a8c4 #fbf8f2 #77a083 #adc283 #c3cf8f #477a5a #31593f #2b3a55 #f7f3ec #fdf8ee #fffdf9 #ebdec4',[0,0,0,.35,.6],[2.05,1150,566]],
+['#6a8fbf #b2c3d6 #f0dcb4 #f0b85a #9a98b8 #f6ebdb #879c78 #bdb878 #cfc386 #557553 #3b553b #2e3a55 #f4ece0 #f8ead2 #fbf1e1 #e8d4b0',[0,.1,0,.28,.5],[2.35,1390,566]],
+['#34345e #a85f6e #eb9a62 #e8774a #5a4b72 #e9b49c #6a4c63 #745a5c #836260 #3c3150 #29213a #262c4a #e2c2ad #f5c27f #e8a08c #a77f70',[.25,.85,1,.06,.2],[1.3,1180,560]],
+['#0d1226 #18224a #2c3a66 #e8774a #1f2a4e #8b97bd #172042 #141c38 #18213f #0f1631 #0a0f24 #121a36 #3b4670 #f2b25c #2a3664 #2a3150',[1,1,.55,0,0],[1,1130,540]]
+].map(([c,nv,cam])=>({c:c.split(' ').map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16))),nv,cam}));
+const H=[7,9,12,15,18,21];
+const lerp=(a,b,f)=>a+(b-a)*f,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=x=>x*x*(3-2*x);
+const Lf=$('#Lf'),Lm=$('#Lm'),Ln=$('#Ln'),sun=$('#sun'),moon=$('#moon'),hh=$('#hh'),mh=$('#mh');
+const mk=$('#mk'),dot=$('#dot'),dial=$('#dial'),done=$('#done'),clock=$('#clock'),clabel=$('#clabel');
+const navA=$$('.dial a'),chs=$$('.ch');
+let vb={k:1,ox:0,oy:0},tgtX=1130,tgtY=550,mob=false,stH=0,vh=0,B=[];
+const LBL={ky:['Хаб ачылат','Китепкана','Коворкинг жана залдар','Курстар','Иш-чаралар','Кантип кошулуу'],ru:['Хаб открывается','Библиотека','Коворкинг и залы','Курсы','Мероприятия','Как присоединиться']};
+const L=()=>D.lang==='ru'?'ru':'ky';
+let curCh=-1;
+const hm=t=>{const i=Math.min(4,Math.floor(t)),m=Math.round(lerp(H[i],H[i+1],t-i)*60);return[Math.floor(m/60),m%60]};
+const pad=v=>String(v).padStart(2,'0');
+function apply(t){
+ t=cl(t,0,5);const i=Math.min(4,Math.floor(t)),f=t-i,a=K[i],b=K[i+1];
+ CV.forEach((v,j)=>{const x=a.c[j],y=b.c[j];stage.style.setProperty('--'+v,`rgb(${lerp(x[0],y[0],f)|0},${lerp(x[1],y[1],f)|0},${lerp(x[2],y[2],f)|0})`)});
+ NV.forEach((v,j)=>stage.style.setProperty('--'+v,lerp(a.nv[j],b.nv[j],f).toFixed(3)));
+ stage.style.setProperty('--moon',cl((t-4.1)/.6).toFixed(3));
+ const s=lerp(a.cam[0],b.cam[0],ease(f)),fx=lerp(a.cam[1],b.cam[1],ease(f)),fy=lerp(a.cam[2],b.cam[2],ease(f));
+ [[Lf,.3],[Lm,.6],[Ln,1]].forEach(([g,q])=>{const sq=1+(s-1)*q,tx=fx+q*(tgtX-fx),ty=fy+q*(tgtY-fy);g.setAttribute('transform',`translate(${(tx-fx*sq).toFixed(1)} ${(ty-fy*sq).toFixed(1)}) scale(${sq.toFixed(4)})`)});
+ const u=(t+.6)/5.2,sx=tgtX-440+820*u,sy=640-520*Math.sin(Math.PI*u);sun.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+ const mu=cl((t-4)/1);moon.setAttribute('transform',`translate(${(tgtX+300-120*mu).toFixed(1)} ${(640-400*ease(mu)).toFixed(1)})`);
+ const[hr,mi]=hm(Math.abs(t-Math.round(t))<.03?Math.round(t):t);clock.textContent=pad(hr)+':'+pad(mi);
+ hh.setAttribute('transform',`rotate(${(hr%12)*30+mi*.5} 1122 530)`);mh.setAttribute('transform',`rotate(${mi*6} 1122 530)`);
+ const ang=Math.PI-t/5*Math.PI;mk.style.transform=`translate(${(150+92*Math.cos(ang)).toFixed(1)}px,${(150-92*Math.sin(ang)).toFixed(1)}px)`;
+ const night=t>4.5;mk.classList.toggle('moon',night);dot.classList.toggle('moon',night);
+ dial.style.setProperty('--t',t.toFixed(3));done.style.strokeDashoffset=(1-t/5).toFixed(3);
+ const c=Math.round(t);if(c!==curCh){curCh=c;stage.className='stage c'+c;navA.forEach((x,j)=>x.setAttribute('aria-current',j===c?'true':'false'));chs.forEach((x,j)=>x.classList.toggle('on',j===c));clabel.textContent=LBL[L()][c]}
+}
+/* ---------- geometry ---------- */
+function measure(){
+ vh=innerHeight;mob=matchMedia('(max-width:860px)').matches;stH=mob?stage.offsetHeight:vh;
+ const W=innerWidth,k=Math.max(W/1600,stH/1000);vb={k,ox:(W-1600*k)/2,oy:stH-1000*k};
+ const cr=mob?0:$('main').getBoundingClientRect().right;
+ tgtX=((mob?W/2:(cr+W)/2)-vb.ox)/k;tgtY=(stH*.56-vb.oy)/k;
+ B=chs.map(c=>c.getBoundingClientRect().top+scrollY);
+}
+function target(){const W=mob?vh-stH:vh,y=scrollY+(mob?stH+W*.5:vh*.5);let t=0;for(let j=1;j<6;j++)t+=ease(cl((y-B[j]+.55*W)/(.75*W)));return t}
+const jumpTo=j=>mob?B[j]-stH-8:B[j]-84;
+/* ---------- loop ---------- */
+let cur=0,tgt=0,raf=0,intro=null;
+function loop(now){raf=0;
+ if(intro){if(now<intro.start)cur=intro.t0;else{const e=cl((now-intro.start)/intro.dur);cur=intro.t0+(tgt-intro.t0)*(e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2);if(e>=1)intro=null}apply(cur);raf=requestAnimationFrame(loop);return}
+ const d=tgt-cur;if(RM||Math.abs(d)<.0015)cur=tgt;else{cur+=d*.12;raf=requestAnimationFrame(loop)}apply(cur)}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+const onScroll=()=>{const t=target();tgt=RM?Math.round(t):t;kick()};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{measure();onScroll();apply(cur)});
+['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{intro=null},{passive:true}));
+/* in-page navigation with the dial and links */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();intro=null;measure();
+ const j=chs.indexOf(el),top=j>=0?jumpTo(j):el.getBoundingClientRect().top+scrollY-(mob?stH+12:90);
+ scrollTo({top:Math.max(0,top),behavior:RM?'auto':'smooth'});if(id!=='main')history.replaceState(null,'','#'+id)});
+/* ---------- Talas time: the scene starts at the real hour in Talas, then sweeps to dawn ---------- */
+const talas=()=>{try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bishkek',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return[+p.find(x=>x.type==='hour').value%24,+p.find(x=>x.type==='minute').value]}catch(e){const d=new Date();return[d.getHours(),d.getMinutes()]}};
+const t4h=h=>{if(h<6||h>=22)return 5;if(h<H[0])return 0;if(h>=21)return 5;for(let i=0;i<5;i++)if(h<H[i+1])return i+(h-H[i])/(H[i+1]-H[i]);return 5};
+const nowEl=$('#now');const drawNow=()=>{const[h,m]=talas();nowEl.textContent=(L()==='ru'?'В Таласе сейчас ':'Таласта азыр ')+pad(h)+':'+pad(m)};
+setInterval(drawNow,30000);
+/* ---------- calendar ---------- */
+const MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const WD={ky:['Дш','Шш','Шр','Бш','Жм','Иш','Жк'],ru:['Пн','Вт','Ср','Чт','Пт','Сб','Вс']};
+const cal=()=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),l=L();
+ $('#mon').textContent=`${MON[m]} ${y}`;let h=WD[l].map(d=>`<span class="wd">${d}</span>`).join('');for(let i=0;i<f;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++)h+=`<span class="d${d===t.getDate()?' t':''}"${d===t.getDate()?' aria-current="date"':''}>${d}</span>`;$('#cal').innerHTML=h};
+const ch=$$('.chips button');ch.forEach(b=>b.addEventListener('click',()=>ch.forEach(o=>o.setAttribute('aria-pressed',o===b))));
+/* ---------- language ---------- */
+const T=$$('[data-ru]');T.forEach(e=>e.dataset.ky=e.innerHTML);
+const TL=$$('[data-ru-label]');TL.forEach(e=>e.dataset.kyLabel=e.getAttribute('aria-label')||'');
+const setLang=l=>{D.lang=l;T.forEach(e=>e.innerHTML=e.dataset[l]);TL.forEach(e=>e.setAttribute('aria-label',l==='ru'?e.dataset.ruLabel:e.dataset.kyLabel));
+ $$('[data-p]').forEach(a=>a.href=S+l+a.dataset.p);$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ document.title=l==='ru'?'Один день в Хабе · Айтматов Хаб':'Хабда бир күн · Айтматов Хаб';
+ cal();drawNow();if(curCh>=0)clabel.textContent=LBL[l][curCh];try{localStorage.setItem('hub-lang',l)}catch(e){}};
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let saved='ky';try{saved=localStorage.getItem('hub-lang')||'ky'}catch(e){}
+setLang(saved==='ru'?'ru':'ky');
+/* ---------- reveal + stagger ---------- */
+$$('.hero>*').forEach((e,i)=>e.style.setProperty('--i',i));$$('.shelf li').forEach((e,i)=>e.style.setProperty('--i',i));
+const cards=$$('.ch:not(#dawn) .card');cards.forEach(c=>c.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});cards.forEach(c=>io.observe(c));
+/* ---------- start ---------- */
+measure();tgt=RM?Math.round(target()):target();
+const h0=location.hash&&document.getElementById(location.hash.slice(1));
+if(!RM&&scrollY<10&&!h0){const[h,m]=talas(),t0=t4h(h+m/60);cur=t0;if(Math.abs(t0-tgt)>.05)intro={t0,start:performance.now()+1100,dur:2000};}else cur=tgt;
+apply(cur);kick();
+addEventListener('load',()=>{measure();onScroll()});
+if(document.fonts)document.fonts.ready.then(()=>{measure();onScroll()});
+}
+</script>
+</body>
+</html>
